@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Felipe Soares Cavalcante · Suporte de TI e Desenvolvedor Full Stack</title>
+<meta name="description" content="Felipe Soares Cavalcante: suporte técnico N1/N2, infraestrutura e desenvolvimento full stack (Python, Node.js, React). Montes Claros/MG, disponível para qualquer cidade.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
+<style>
+  :root{
+    --bg:#f4f2f0; --ink:#17171a; --muted:#55555c; --card:#ffffff;
+    --accent:#1a5fd0; --accent-2:#b45309; --line:#dedad5;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:"Manrope",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+  a{color:inherit}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+
+  header{position:sticky;top:0;background:rgba(244,242,240,.9);backdrop-filter:blur(8px);z-index:10}
+  header .wrap{display:flex;align-items:center;justify-content:space-between;height:72px}
+  .logo{font-weight:800;font-size:1.1rem;text-decoration:none}
+  nav{display:flex;gap:22px;align-items:center}
+  nav a{text-decoration:none;font-weight:500;color:var(--muted)}
+  nav a:not(.btn):hover{color:var(--ink)}
+  nav a.btn{color:#fff}
+  .btn{display:inline-block;background:var(--ink);color:#fff;text-decoration:none;font-weight:700;
+       padding:12px 22px;border-radius:10px;box-shadow:0 6px 16px rgba(0,0,0,.18);transition:transform .15s}
+  .btn:hover{transform:translateY(-2px)}
+  .btn.ghost:hover{background:#fff}
+  .btn.ghost{background:#fff;color:var(--ink);box-shadow:none;border:2px solid var(--ink)}
+
+  .hero{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center;padding:72px 0 88px}
+  .hero h1{font-size:clamp(2.2rem,5vw,3.6rem);line-height:1.08;font-weight:800;letter-spacing:-.02em}
+  .hero h1 .hl{color:var(--accent)}
+  .hero h1 .hl2{color:var(--accent-2)}
+  .hero p{margin:22px 0 30px;color:var(--muted);font-size:1.08rem;max-width:520px}
+  .cta{display:flex;gap:14px;flex-wrap:wrap}
+
+  .photo{position:relative;justify-self:center;width:min(380px,100%)}
+  .dots{position:absolute;width:150px;height:110px;background-image:radial-gradient(#9b968f 2px,transparent 2px);background-size:18px 18px;opacity:.7}
+  .dots.a{top:-28px;left:-34px}.dots.b{bottom:-30px;right:-40px}
+  .frame{position:relative;border-radius:28px 140px 28px 28px;overflow:hidden;aspect-ratio:4/5;background:#222;box-shadow:0 20px 40px rgba(0,0,0,.18)}
+  .frame img{width:100%;height:100%;object-fit:cover;display:block}
+  .float{position:absolute;background:var(--card);border-radius:14px;padding:12px 16px;box-shadow:0 10px 26px rgba(0,0,0,.16);font-size:.85rem}
+  .float b{display:block;font-size:.95rem}
+  .float.f1{top:34px;left:-70px;max-width:220px}
+  .float.f2{bottom:-22px;left:40px;display:flex;gap:10px;align-items:center}
+  .float.f3{top:46%;right:-58px;text-align:center}
+  .pill{display:inline-block;align-self:flex-start;background:#e6f0ff;color:var(--accent);font-weight:700;border-radius:999px;padding:2px 10px;font-size:.75rem}
+  .live{width:10px;height:10px;border-radius:50%;background:#2ea44f;box-shadow:0 0 0 4px rgba(46,164,79,.2)}
+
+  .tech{display:flex;flex-wrap:wrap;justify-content:center;gap:34px;padding:34px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .tech span{display:flex;align-items:center;gap:8px;font-weight:700;color:var(--muted);font-size:.95rem}
+  .tech i{font-size:1.9rem}
+
+  section{padding:84px 0}
+  .kicker{color:var(--accent);font-weight:800;text-transform:uppercase;letter-spacing:.12em;font-size:.8rem}
+  h2{font-size:clamp(1.7rem,3.5vw,2.4rem);font-weight:800;letter-spacing:-.01em;margin:6px 0 30px}
+
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+  .box{background:var(--card);border-radius:18px;padding:28px;box-shadow:0 4px 14px rgba(0,0,0,.05)}
+  .box h3{font-size:1.2rem;margin-bottom:10px;display:flex;gap:10px;align-items:center}
+  .box ul{list-style:none}
+  .box li{padding:6px 0 6px 22px;position:relative;color:var(--muted)}
+  .box li::before{content:"";position:absolute;left:0;top:15px;width:9px;height:9px;border-radius:2px;background:var(--accent)}
+  .box.dev li::before{background:var(--accent-2)}
+
+  .projects{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px}
+  .proj{background:var(--card);border-radius:18px;padding:26px;display:flex;flex-direction:column;gap:12px;box-shadow:0 4px 14px rgba(0,0,0,.05);transition:transform .15s,box-shadow .15s}
+  .proj:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(0,0,0,.1)}
+  .proj h3{font-size:1.15rem}
+  .proj p{color:var(--muted);font-size:.95rem;flex:1}
+  .tags{display:flex;flex-wrap:wrap;gap:6px}
+  .tags span{background:var(--bg);border-radius:6px;padding:3px 9px;font-size:.78rem;font-weight:700;color:var(--muted)}
+  .proj a.link{font-weight:800;text-decoration:none;color:var(--accent)}
+  .proj.featured{grid-column:1/-1;background:var(--ink);color:#fff}
+  .proj.featured p{color:#c9c9cf}
+  .proj.featured .tags span{background:#2a2a30;color:#d7d7dc}
+  .proj.featured a.link{color:#8ab4ff}
+
+  .timeline{display:grid;gap:16px}
+  .job{background:var(--card);border-radius:16px;padding:22px 26px;display:grid;grid-template-columns:200px 1fr;gap:18px}
+  .job .when{color:var(--muted);font-weight:700;font-size:.9rem}
+  .job h3{font-size:1.05rem}
+  .job p{color:var(--muted);font-size:.95rem;margin-top:4px}
+
+  .contact{text-align:center;padding:90px 0}
+  .contact h2{display:flex;justify-content:center;gap:12px;align-items:center}
+  .contact p{color:var(--muted);max-width:560px;margin:0 auto 28px}
+  footer{text-align:center;color:var(--muted);font-size:.85rem;padding:26px 0 40px}
+
+  @media (max-width:860px){
+    .hero{grid-template-columns:1fr;padding-top:40px}
+    .photo{margin-top:30px}
+    .float.f1{left:-10px}.float.f3{right:-10px}
+    .two{grid-template-columns:1fr}
+    .job{grid-template-columns:1fr;gap:4px}
+    nav a:not(.btn){display:none}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="#">Felipe Soares</a>
+    <nav>
+      <a href="#servicos">O que faço</a>
+      <a href="#projetos">Projetos</a>
+      <a href="#experiencia">Experiência</a>
+      <a href="https://github.com/FelipeSC17" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn" href="#contato">Entrar em contato</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="hero">
+    <div>
+      <h1>Procurando alguém de <span class="hl">suporte</span> que também <span class="hl2">programa</span>?</h1>
+      <p>Sou o Felipe. De dia resolvo chamados e mantenho a infraestrutura de um hospital funcionando. Também desenvolvo sistemas web e automações com Python, Node.js e React. Uma das automações que criei está em produção no hospital.</p>
+      <div class="cta">
+        <a class="btn" href="#projetos">Veja meus projetos</a>
+        <a class="btn ghost" href="#contato">Fale comigo</a>
+      </div>
+    </div>
+
+    <div class="photo">
+      <div class="dots a"></div><div class="dots b"></div>
+      <div class="frame"><img src="foto.jpg" alt="Foto de Felipe Soares Cavalcante"></div>
+      <div class="float f1"><b>Felipe Soares Cavalcante</b>Sistemas de Informação (Unimontes) e ADS (UNA)</div>
+      <div class="float f3"><span class="pill">Disponível</span><br><small>qualquer turno e cidade</small></div>
+      <div class="float f2"><span class="live"></span><span><b>Automação DRG</b>em produção no hospital</span></div>
+    </div>
+  </div>
+
+  <div class="tech" aria-label="Tecnologias">
+    <span><i class="devicon-python-plain colored"></i>Python</span>
+    <span><i class="devicon-nodejs-plain colored"></i>Node.js</span>
+    <span><i class="devicon-react-original colored"></i>React</span>
+    <span><i class="devicon-typescript-plain colored"></i>TypeScript</span>
+    <span><i class="devicon-postgresql-plain colored"></i>PostgreSQL</span>
+    <span><i class="devicon-docker-plain colored"></i>Docker</span>
+    <span><i class="devicon-linux-plain"></i>Linux</span>
+    <span><i class="devicon-windows11-original colored"></i>Windows Server</span>
+  </div>
+
+  <section id="servicos">
+    <div class="kicker">O que faço</div>
+    <h2>Dois lados da TI, um profissional só</h2>
+    <div class="two">
+      <div class="box">
+        <h3>🛠️ Suporte e infraestrutura</h3>
+        <ul>
+          <li>Help desk N1/N2 com chamados e SLA (ServiceNow)</li>
+          <li>Windows, macOS, Active Directory e DNS</li>
+          <li>Servidores Windows, firewall e proxy</li>
+          <li>Redes cabeadas e Wi-Fi, cabeamento estruturado</li>
+          <li>Microsoft 365, Google Workspace e certificados digitais</li>
+          <li>Sistema hospitalar SOUL MV</li>
+        </ul>
+      </div>
+      <div class="box dev">
+        <h3>💻 Desenvolvimento</h3>
+        <ul>
+          <li>Automações em Python (ODBC/Oracle, Excel, Selenium)</li>
+          <li>APIs REST com Node.js, Express, Fastify e Prisma</li>
+          <li>Front-end com React, Next.js, Vue e Tailwind</li>
+          <li>Bancos PostgreSQL, Supabase e Redis</li>
+          <li>Integrações com WhatsApp e Google Sheets</li>
+          <li>Deploy com Docker em servidor Linux (VPS), HTTPS e backup</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="projetos">
+    <div class="kicker">Projetos</div>
+    <h2>Coisas que construí</h2>
+    <div class="projects">
+      <article class="proj featured">
+        <span class="pill">Em produção</span>
+        <h3>Automação DRG · Hospital Universitário</h3>
+        <p>Antes, as altas hospitalares eram enviadas à mão para o portal DRG Brasil todos os dias. O sistema consulta o banco Oracle do MV, monta a planilha oficial e envia sozinho duas vezes por dia, com reenvio automático e sem duplicar pacientes. Tem interface própria, manual e tutorial para a equipe.</p>
+        <div class="tags"><span>Python</span><span>Oracle / ODBC</span><span>openpyxl</span><span>Selenium</span><span>CustomTkinter</span><span>PyInstaller</span></div>
+        <a class="link" href="https://github.com/FelipeSC17/automacao-drg" target="_blank" rel="noopener">Ver estudo de caso →</a>
+      </article>
+      <article class="proj">
+        <h3>Whabixx</h3>
+        <p>Plataforma de atendimento via WhatsApp para várias empresas: filas, tickets, respostas rápidas, equipes e mensagens em tempo real.</p>
+        <div class="tags"><span>TypeScript</span><span>Fastify</span><span>Prisma</span><span>PostgreSQL</span><span>Redis</span><span>Vue</span></div>
+        <a class="link" href="https://github.com/FelipeSC17/whabixx" target="_blank" rel="noopener">Ver no GitHub →</a>
+      </article>
+      <article class="proj">
+        <h3>Oralis</h3>
+        <p>Gestão de clínica odontológica: agenda, pacientes e um assistente inteligente que ajuda no atendimento.</p>
+        <div class="tags"><span>Next.js</span><span>React</span><span>Node.js</span><span>Prisma</span><span>Supabase</span></div>
+        <a class="link" href="https://github.com/FelipeSC17/oralis" target="_blank" rel="noopener">Ver no GitHub →</a>
+      </article>
+      <article class="proj">
+        <h3>ChatFlow</h3>
+        <p>Atendimento por WhatsApp para pedidos de manutenção de um cliente real, com ordem de serviço em PDF, estoque e planilha automática.</p>
+        <div class="tags"><span>Node.js</span><span>Express</span><span>PostgreSQL</span><span>Docker</span><span>Apps Script</span></div>
+        <a class="link" href="https://github.com/FelipeSC17/chatflow" target="_blank" rel="noopener">Ver no GitHub →</a>
+      </article>
+      <article class="proj">
+        <h3>Semáforo Lab</h3>
+        <p>Simulação de semáforo industrial programado em Structured Text (IEC 61131-3), rodando direto no navegador.</p>
+        <div class="tags"><span>PLC</span><span>Structured Text</span><span>JavaScript</span></div>
+        <a class="link" href="https://felipesc17.github.io/semaforo-lab/semaforo_lab.html" target="_blank" rel="noopener">Abrir simulação →</a>
+      </article>
+    </div>
+  </section>
+
+  <section id="experiencia">
+    <div class="kicker">Experiência</div>
+    <h2>Por onde passei</h2>
+    <div class="timeline">
+      <div class="job"><div class="when">set/2026 – atual</div><div><h3>Estagiário de Redes e Infraestrutura · Hospital Universitário Clemente de Faria</h3><p>Suporte N1/N2, servidores, AD/DNS, firewall, proxy, redes e SOUL MV. Criador da Automação DRG.</p></div></div>
+      <div class="job"><div class="when">mar/2022 – atual</div><div><h3>Desenvolvedor Full Stack · Freelancer</h3><p>Sistemas web e automações sob demanda, do levantamento à publicação.</p></div></div>
+      <div class="job"><div class="when">jun/2023 – atual</div><div><h3>Agente Administrativo · Prefeitura de Montes Claros</h3><p>Estudos técnicos e termos de referência para compras de TI e infraestrutura.</p></div></div>
+      <div class="job"><div class="when">abr/2021 – abr/2023</div><div><h3>Estagiário de Suporte de TI · Câmara Municipal de Montes Claros</h3><p>Help desk, cabeamento estruturado, instalação de equipamentos e organização de racks.</p></div></div>
+    </div>
+  </section>
+
+  <div class="contact" id="contato">
+    <h2>👨‍💻 Vamos trabalhar juntos?</h2>
+    <p>Disponível para suporte, infraestrutura ou desenvolvimento júnior, em qualquer turno, presencial, híbrido ou remoto, CLT ou PJ. Aceito mudança de cidade.</p>
+    <div class="cta" style="justify-content:center">
+      <a class="btn" href="mailto:felipesoares784@gmail.com">Enviar e-mail</a>
+      <a class="btn ghost" href="https://www.linkedin.com/in/felipe-soares-cavalcante-54830b358/" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn ghost" href="https://github.com/FelipeSC17" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</main>
+
+<footer>Felipe Soares Cavalcante · Montes Claros/MG</footer>
+</body>
+</html>
